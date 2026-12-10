@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { ExchangeService } from '../../services/exchange.service';
 import { AwesomeQuote, QuoteMap } from '../../models/quote.model';
 import { QuoteCardComponent } from '../../components/quote-card/quote-card.component';
@@ -11,8 +11,8 @@ import { ConverterComponent } from '../../components/converter/converter.compone
   standalone: true,
   imports: [CommonModule, QuoteCardComponent, ConverterComponent],
   template: `
+    <header class="app"><h1>Cambio Dashboard</h1><p>Cotacoes em tempo real</p></header>
     <main>
-      <h1>Cotações</h1>
       <p *ngIf="loading">Carregando...</p>
       <p *ngIf="error" class="err">{{ error }}</p>
       <div class="grid" *ngIf="!loading && !error">
@@ -22,13 +22,13 @@ import { ConverterComponent } from '../../components/converter/converter.compone
       </div>
       <app-converter [usdRate]="num(usd?.bid)" [eurRate]="num(eur?.bid)" [btcRate]="num(btc?.bid)"></app-converter>
       <nav>
-        <a (click)="go('USD-BRL')">Detalhe USD</a> |
-        <a (click)="go('EUR-BRL')">Detalhe EUR</a> |
-        <a (click)="go('BTC-BRL')">Detalhe BTC</a>
+        <a class="btn" (click)="go('USD-BRL')">Detalhe USD</a>
+        <a class="btn" (click)="go('EUR-BRL')">Detalhe EUR</a>
+        <a class="btn" (click)="go('BTC-BRL')">Detalhe BTC</a>
       </nav>
     </main>
   `,
-  styles: [`.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.err{color:#c00}`]
+  styles: [``]
 })
 export class DashboardComponent implements OnInit {
   loading = true;
@@ -41,7 +41,7 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     this.svc.getCurrent().subscribe({
       next: (d) => { this.data = d; this.loading = false; },
-      error: () => { this.error = 'Falha de rede ao carregar cotações.'; this.loading = false; }
+      error: () => { this.error = 'Falha de rede ao carregar cotacoes.'; this.loading = false; }
     });
   }
   num(v?: string): number { return Number(v ?? 0); }

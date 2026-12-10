@@ -1,22 +1,22 @@
 # Cambio Dashboard
 
-Dashboard financeiro de cotações (USD-BRL, EUR-BRL, BTC-BRL) usando Angular.
+Dashboard financeiro de cotacoes (USD-BRL, EUR-BRL, BTC-BRL) em Angular.
+
+GitHub Pages: https://luan-rocha.github.io/cambio-dashboard/
 
 ## Stack
-- Angular 20 (standalone components, signals)
-- TypeScript
-- RxJS
-- HttpClient
+- Angular 20 (standalone components)
+- TypeScript, RxJS, HttpClient
 
 ## Rodar
 npm.cmd install
 npm.cmd start
 
-## Build produção
+## Build producao
 npm.cmd run build
 
 ## Arquitetura
-- `ExchangeService` consome AwesomeAPI (sem chave).
+- ExchangeService consome AwesomeAPI (sem chave).
 - Componentes: QuoteCard, Converter, HistoryChart.
-- Páginas: Dashboard, Detail (rota por moeda).
-- Gráfico em canvas puro (sem lib).
+- Paginas: Dashboard, Detail (rota por moeda).
+- Grafico em canvas puro.

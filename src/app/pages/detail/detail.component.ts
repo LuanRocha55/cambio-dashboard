@@ -12,14 +12,14 @@ import { HistoryChartComponent } from '../../components/history-chart/history-ch
   imports: [CommonModule, RouterLink, HistoryChartComponent],
   template: `
     <main>
-      <h1>Histórico {{ code }}</h1>
+      <h1>Historico {{ code }}</h1>
       <p *ngIf="loading">Carregando...</p>
       <p *ngIf="error" class="err">{{ error }}</p>
       <app-history-chart [entries]="entries" *ngIf="!loading && !error"></app-history-chart>
-      <a routerLink="/">Voltar</a>
+      <a class="btn" routerLink="/">Voltar</a>
     </main>
   `,
-  styles: [`.err{color:#c00}`]
+  styles: [``]
 })
 export class DetailComponent implements OnInit {
   code = '';
@@ -31,7 +31,7 @@ export class DetailComponent implements OnInit {
     this.code = this.route.snapshot.paramMap.get('code') ?? 'USD-BRL';
     this.svc.getHistory(this.code, 15).subscribe({
       next: (d) => { this.entries = d; this.loading = false; },
-      error: () => { this.error = 'Falha de rede ao carregar histórico.'; this.loading = false; }
+      error: () => { this.error = 'Falha de rede ao carregar historico.'; this.loading = false; }
     });
   }
 }
