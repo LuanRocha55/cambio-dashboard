@@ -13,12 +13,12 @@ import { HistoryChartComponent } from '../../components/history-chart/history-ch
   template: `
     <div class="detail-wrap">
       <a class="btn" routerLink="/" style="margin-bottom:16px;display:inline-block">Voltar</a>
-      <div class="topbar"><div><h1>Historico {{ code }}</h1><p>Ultimos 15 dias</p></div></div>
+      <div class="topbar"><div><h1>Histórico {{ code }}</h1><p>Últimos 15 dias</p></div></div>
       <div class="skel" *ngIf="loading"></div>
       <div class="errbox" *ngIf="error">{{ error }}</div>
       <div class="chart" *ngIf="!loading && !error">
         <app-history-chart [entries]="entries"></app-history-chart>
-        <div class="period">Variacao do periodo: {{ periodVar() }}%</div>
+        <div class="period">Variação do período: {{ periodVar() }}%</div>
       </div>
     </div>
   `,
@@ -34,7 +34,7 @@ export class DetailComponent implements OnInit {
     this.code = this.route.snapshot.paramMap.get('code') ?? 'USD-BRL';
     this.svc.getHistory(this.code, 15).subscribe({
       next: (d) => { this.entries = d; this.loading = false; },
-      error: () => { this.error = 'Falha de rede ao carregar historico.'; this.loading = false; }
+      error: () => { this.error = 'Falha de rede ao carregar Histórico.'; this.loading = false; }
     });
   }
   periodVar(): string {
