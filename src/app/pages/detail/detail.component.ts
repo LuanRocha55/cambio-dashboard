@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+﻿import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -11,13 +11,16 @@ import { HistoryChartComponent } from '../../components/history-chart/history-ch
   standalone: true,
   imports: [CommonModule, RouterLink, HistoryChartComponent],
   template: `
-    <main>
-      <h1>Historico {{ code }}</h1>
-      <p *ngIf="loading">Carregando...</p>
-      <p *ngIf="error" class="err">{{ error }}</p>
-      <app-history-chart [entries]="entries" *ngIf="!loading && !error"></app-history-chart>
-      <a class="btn" routerLink="/">Voltar</a>
-    </main>
+    <div class="detail-wrap">
+      <a class="btn" routerLink="/" style="margin-bottom:16px;display:inline-block">Voltar</a>
+      <div class="topbar"><div><h1>Historico {{ code }}</h1><p>Ultimos 15 dias</p></div></div>
+      <div class="skel" *ngIf="loading"></div>
+      <div class="errbox" *ngIf="error">{{ error }}</div>
+      <div class="chart" *ngIf="!loading && !error">
+        <app-history-chart [entries]="entries"></app-history-chart>
+        <div class="period">Variacao do periodo: {{ periodVar() }}%</div>
+      </div>
+    </div>
   `,
   styles: [``]
 })
@@ -33,5 +36,11 @@ export class DetailComponent implements OnInit {
       next: (d) => { this.entries = d; this.loading = false; },
       error: () => { this.error = 'Falha de rede ao carregar historico.'; this.loading = false; }
     });
+  }
+  periodVar(): string {
+    if (this.entries.length < 2) return '0';
+    const first = Number(this.entries[this.entries.length - 1].bid);
+    const last = Number(this.entries[0].bid);
+    return (( (last - first) / first) * 100).toFixed(2);
   }
 }

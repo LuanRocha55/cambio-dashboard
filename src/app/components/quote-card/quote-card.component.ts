@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+ï»¿import { Component, Input } from '@angular/core';
 import { AwesomeQuote } from '../../models/quote.model';
 
 @Component({
@@ -6,13 +6,18 @@ import { AwesomeQuote } from '../../models/quote.model';
   standalone: true,
   template: `
     <article class="card">
-      <h3>{{ quote?.name ?? label }}</h3>
-      <p class="value">{{ quote ? ('R$ ' + quote.bid) : '—' }}</p>
-      <p class="var" [class.neg]="isNeg()">Variação: {{ quote?.pctChange ?? '0' }}%</p>
-      <p class="time">{{ quote?.create_date ?? '' }}</p>
+      <div class="quote-head">
+        <span class="symbol">{{ label.split('-')[0] }}</span>
+        <span class="name">{{ quote?.name ?? label }}</span>
+      </div>
+      <div class="price">{{ quote ? ('R$ ' + quote.bid) : 'â€”' }}</div>
+      <span class="var" [class.up]="!isNeg()" [class.down]="isNeg()">
+        {{ isNeg() ? 'â†“' : 'â†‘' }} {{ quote?.pctChange ?? '0' }}%
+      </span>
+      <div class="time">Atualizado em {{ quote?.create_date ?? 'â€”' }}</div>
     </article>
   `,
-  styles: [`.card{border:1px solid #ddd;padding:1rem;border-radius:8px}.value{font-size:1.5rem;font-weight:bold}.neg{color:#c00}`]
+  styles: [``]
 })
 export class QuoteCardComponent {
   @Input() label = '';

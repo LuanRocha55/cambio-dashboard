@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+﻿import { Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -7,15 +7,16 @@ import { FormsModule } from '@angular/forms';
   imports: [FormsModule],
   template: `
     <section class="conv">
-      <label>Valor em R$ <input type="number" [(ngModel)]="amount" /></label>
-      <ul>
-        <li>USD: {{ usd() }}</li>
-        <li>EUR: {{ eur() }}</li>
-        <li>BTC: {{ btc() }}</li>
-      </ul>
+      <label>Converter reais</label>
+      <input type="number" [(ngModel)]="amount" placeholder="0,00" />
+      <div class="conv-results">
+        <div class="conv-res"><div class="code">USD</div><div class="val">{{ usd() }}</div></div>
+        <div class="conv-res"><div class="code">EUR</div><div class="val">{{ eur() }}</div></div>
+        <div class="conv-res"><div class="code">BTC</div><div class="val">{{ btc() }}</div></div>
+      </div>
     </section>
   `,
-  styles: [`.conv{border:1px solid #ddd;padding:1rem;border-radius:8px;margin-top:1rem}`]
+  styles: [``]
 })
 export class ConverterComponent {
   @Input() usdRate = 0;

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+﻿import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ExchangeService } from '../../services/exchange.service';
@@ -11,22 +11,22 @@ import { ConverterComponent } from '../../components/converter/converter.compone
   standalone: true,
   imports: [CommonModule, QuoteCardComponent, ConverterComponent],
   template: `
-    <header class="app"><h1>Cambio Dashboard</h1><p>Cotacoes em tempo real</p></header>
-    <main>
-      <p *ngIf="loading">Carregando...</p>
-      <p *ngIf="error" class="err">{{ error }}</p>
+    <div class="app-shell">
+      <div class="topbar"><div><h1>Cambio Dashboard</h1><p>Cotacoes em tempo real via AwesomeAPI</p></div></div>
+      <div class="skel" *ngIf="loading"></div>
+      <div class="errbox" *ngIf="error">{{ error }}</div>
       <div class="grid" *ngIf="!loading && !error">
         <app-quote-card label="USD-BRL" [quote]="usd"></app-quote-card>
         <app-quote-card label="EUR-BRL" [quote]="eur"></app-quote-card>
         <app-quote-card label="BTC-BRL" [quote]="btc"></app-quote-card>
       </div>
-      <app-converter [usdRate]="num(usd?.bid)" [eurRate]="num(eur?.bid)" [btcRate]="num(btc?.bid)"></app-converter>
-      <nav>
+      <app-converter *ngIf="!loading && !error" [usdRate]="num(usd?.bid)" [eurRate]="num(eur?.bid)" [btcRate]="num(btc?.bid)"></app-converter>
+      <nav style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn" (click)="go('USD-BRL')">Detalhe USD</a>
         <a class="btn" (click)="go('EUR-BRL')">Detalhe EUR</a>
         <a class="btn" (click)="go('BTC-BRL')">Detalhe BTC</a>
       </nav>
-    </main>
+    </div>
   `,
   styles: [``]
 })
