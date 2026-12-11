@@ -12,7 +12,7 @@ import { ConverterComponent } from '../../components/converter/converter.compone
   imports: [CommonModule, QuoteCardComponent, ConverterComponent],
   template: `
     <div class="app-shell">
-      <div class="topbar"><div><h1>Cambio Dashboard</h1><p>Cotacoes em tempo real via AwesomeAPI</p></div></div>
+      <div class="topbar"><div><h1>Câmbio Dashboard</h1><p>Cotações em tempo real via AwesomeAPI</p></div></div>
       <div class="skel" *ngIf="loading"></div>
       <div class="errbox" *ngIf="error">{{ error }}</div>
       <div class="grid" *ngIf="!loading && !error">
