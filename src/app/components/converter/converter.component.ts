@@ -8,11 +8,11 @@ import { FormsModule } from '@angular/forms';
   template: `
     <section class="conv">
       <label>Converter</label>
-      <div style="display:flex;gap:8px;margin-bottom:10px">
-        <button class="btn" (click)="dir='brl2x'">R$ → moeda</button>
-        <button class="btn" (click)="dir='x2brl'">Moeda → R$</button>
+      <div class="swap-row">
+        <input type="number" [(ngModel)]="amount" placeholder="0,00" />
+        <button class="swap" (click)="swap()" title="Trocar direcao">⇄</button>
+        <span class="cur">{{ inputCur }}</span>
       </div>
-      <input type="number" [(ngModel)]="amount" placeholder="0,00" />
       <div class="conv-results">
         <div class="conv-res"><div class="code">USD</div><div class="val">{{ usd() }}</div></div>
         <div class="conv-res"><div class="code">EUR</div><div class="val">{{ eur() }}</div></div>
@@ -20,7 +20,7 @@ import { FormsModule } from '@angular/forms';
       </div>
     </section>
   `,
-  styles: [``]
+  styles: [`.swap-row{display:flex;align-items:center;gap:8px}.swap{background:#16203a;border:1px solid #1f2a44;color:#e8ecf4;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:1.2rem}.cur{color:#7d86a0;font-weight:600}`]
 })
 export class ConverterComponent {
   @Input() usdRate = 0;
@@ -28,6 +28,14 @@ export class ConverterComponent {
   @Input() btcRate = 0;
   amount = 0;
   dir: 'brl2x' | 'x2brl' = 'brl2x';
+  selected: 'USD' | 'EUR' | 'BTC' = 'USD';
+  get inputCur(): string { return this.dir === 'brl2x' ? 'BRL' : this.selected; }
+  swap(): void { this.dir = this.dir === 'brl2x' ? 'x2brl' : 'brl2x'; }
+  private rate(): number {
+    if (this.selected === 'USD') return this.usdRate;
+    if (this.selected === 'EUR') return this.eurRate;
+    return this.btcRate;
+  }
   usd(): string {
     if (this.dir === 'brl2x') return (this.amount / (this.usdRate || 1)).toFixed(2);
     return (this.amount * (this.usdRate || 1)).toFixed(2);
